@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysioFit - AI-Powered Digital Physiotherapy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .demo-section h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .camera-demo {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .camera-placeholder {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background: #e9ecef;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 2px dashed #667eea;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .exercise-library {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .exercise-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise-card:hover {
+            transform: scale(1.05);
+            background: #e9ecef;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .feedback-demo {
+            background: #e8f5e8;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .feedback-demo.warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+        
+        .feedback-demo.error {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 PhysioFit</h1>
+            <p>AI-Powered Digital Physiotherapy for India</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Movement Analysis</h3>
+                <p>Real-time pose detection using MediaPipe technology. Get instant feedback on your exercise form with joint angle analysis and movement tracking.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Smart Camera Integration</h3>
+                <p>Use your smartphone camera for professional-grade movement analysis. No special equipment needed - just your phone!</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your improvement over time with detailed analytics, accuracy scores, and personalized progress reports.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Multi-Language Support</h3>
+                <p>Available in English, Hindi, Tamil, Telugu, and Marathi. Making physiotherapy accessible across India.</p>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🎥 AI Analysis Demo</h2>
+            <div class="camera-demo">
+                <div class="camera-placeholder">
+                    <div>
+                        <h3>📹 Camera Feed</h3>
+                        <p>Your live video would appear here</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                            AI pose detection overlay would show joint positions and movement analysis
+                        </p>
+                    </div>
+                </div>
+                <button class="btn" onclick="startDemo()">Start AI Analysis Demo</button>
+                <button class="btn" onclick="showExercises()">View Exercise Library</button>
+            </div>
+            
+            <div id="feedback-area">
+                <!-- Feedback will appear here -->
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>💪 Exercise Library</h2>
+            <div class="exercise-library" id="exercise-library">
+                <div class="exercise-card" onclick="selectExercise('neck-stretch')">
+                    <h4>🦴 Neck Stretches</h4>
+                    <p>Lateral flexion exercises for neck pain relief</p>
+                </div>
+                <div class="exercise-card" onclick="selectExercise('shoulder-rolls')">
+                    <h4>🔄 Shoulder Rolls</h4>
+                    <p>Circular movements to reduce shoulder tension</p>
+                </div>
+                <div class="exercise-card" onclick="selectExercise('back-extension')">
+                    <h4>📐 Back Extensions</h4>
+                    <p>Spine extension exercises for posture improvement</p>
+                </div>
+                <div class="exercise-card" onclick="selectExercise('arm-raises')">
+                    <h4>🙌 Arm Raises</h4>
+                    <p>Elevation exercises for shoulder mobility</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>📈 Your Progress Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">92%</div>
+                    <div>Average Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div>Sessions Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div>Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3/10</div>
+                    <div>Pain Level</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let demoRunning = false;
+        let currentExercise = null;
+        
+        const exercises = {
+            'neck-stretch': {
+                name: 'Neck Stretches',
+                instructions: 'Gently tilt your head to one side, hold for 15 seconds',
+                feedback: ['Perfect angle!', 'Hold this position', 'Great form!']
+            },
+            'shoulder-rolls': {
+                name: 'Shoulder Rolls',
+                instructions: 'Roll your shoulders in a smooth circular motion',
+                feedback: ['Smooth movement!', 'Keep the flow going', 'Excellent control!']
+            },
+            'back-extension': {
+                name: 'Back Extensions',
+                instructions: 'Gently arch your back, keeping movements controlled',
+                feedback: ['Good extension!', 'Protect your spine', 'Perfect posture!']
+            },
+            'arm-raises': {
+                name: 'Arm Raises',
+                instructions: 'Raise both arms to shoulder height simultaneously',
+                feedback: ['Arms aligned!', 'Great elevation!', 'Keep it steady!']
+            }
+        };
+        
+        function startDemo() {
+            if (demoRunning) return;
+            
+            demoRunning = true;
+            const feedbackArea = document.getElementById('feedback-area');
+            const btn = event.target;
+            
+            btn.textContent = 'AI Analysis Running...';
+            btn.disabled = true;
+            
+            // Simulate AI analysis feedback
+            const feedbackTypes = [
+                { type: 'success', message: 'Perfect form! Keep it up!', class: '' },
+                { type: 'warning', message: 'Slow down for better control', class: 'warning' },
+                { type: 'info', message: 'Maintain this position for 3 seconds', class: '' },
+                { type: 'success', message: 'Excellent joint alignment!', class: '' },
+                { type: 'warning', message: 'Gentle stretch - don\'t overdo it', class: 'warning' }
+            ];
+            
+            let feedbackIndex = 0;
+            
+            const showFeedback = () => {
+                if (feedbackIndex < feedbackTypes.length) {
+                    const feedback = feedbackTypes[feedbackIndex];
+                    feedbackArea.innerHTML = `
+                        <div class="feedback-demo ${feedback.class} pulse">
+                            <h4>🤖 AI Feedback</h4>
+                            <p>${feedback.message}</p>
+                            <small>Accuracy: ${85 + Math.floor(Math.random() * 15)}%</small>
+                        </div>
+                    `;
+                    feedbackIndex++;
+                    setTimeout(showFeedback, 2000);
+                } else {
+                    feedbackArea.innerHTML = `
+                        <div class="feedback-demo">
+                            <h4>✅ Session Complete!</h4>
+                            <p>Great job! Your average accuracy was 91%</p>
+                            <button class="btn" onclick="resetDemo()">Try Another Exercise</button>
+                        </div>
+                    `;
+                    btn.textContent = 'Start AI Analysis Demo';
+                    btn.disabled = false;
+                    demoRunning = false;
+                }
+            };
+            
+            setTimeout(showFeedback, 1000);
+        }
+        
+        function selectExercise(exerciseId) {
+            currentExercise = exerciseId;
+            const exercise = exercises[exerciseId];
+            const feedbackArea = document.getElementById('feedback-area');
+            
+            feedbackArea.innerHTML = `
+                <div class="feedback-demo">
+                    <h4>📋 ${exercise.name} Selected</h4>
+                    <p><strong>Instructions:</strong> ${exercise.instructions}</p>
+                    <button class="btn" onclick="startExerciseDemo('${exerciseId}')">Start This Exercise</button>
+                </div>
+            `;
+        }
+        
+        function startExerciseDemo(exerciseId) {
+            const exercise = exercises[exerciseId];
+            const feedbackArea = document.getElementById('feedback-area');
+            
+            feedbackArea.innerHTML = `
+                <div class="feedback-demo pulse">
+                    <h4>🎯 Analyzing ${exercise.name}...</h4>
+                    <p>AI is tracking your movement patterns</p>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                const randomFeedback = exercise.feedback[Math.floor(Math.random() * exercise.feedback.length)];
+                feedbackArea.innerHTML = `
+                    <div class="feedback-demo">
+                        <h4>✨ ${randomFeedback}</h4>
+                        <p>Rep 1/10 completed • Accuracy: ${88 + Math.floor(Math.random() * 12)}%</p>
+                        <button class="btn" onclick="resetDemo()">Continue Exercise</button>
+                    </div>
+                `;
+            }, 2000);
+        }
+        
+        function showExercises() {
+            document.getElementById('exercise-library').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetDemo() {
+            document.getElementById('feedback-area').innerHTML = '';
+            demoRunning = false;
+        }
+        
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.feature-card, .exercise-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

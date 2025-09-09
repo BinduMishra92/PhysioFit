@@ -1,0 +1,52 @@
+{
+  "name": "PhysioFit",
+  "displayName": "PhysioFit - AI Physiotherapy",
+  "expo": {
+    "name": "PhysioFit",
+    "slug": "physiofit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/images/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./src/assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.physiofit.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "PhysioFit needs camera access to analyze your movement and provide real-time feedback during exercises.",
+        "NSMicrophoneUsageDescription": "PhysioFit needs microphone access to provide voice guidance during exercises."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/images/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "package": "com.physiofit.app",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./src/assets/images/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow PhysioFit to access your camera to analyze movement during exercises."
+        }
+      ]
+    ]
+  }
+}
